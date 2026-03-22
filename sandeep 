@@ -1,0 +1,42 @@
+// This code made by PREDICTOR GOD
+Timer timer = new Timer();
+
+// 1-Minute Period and Timer
+timer.scheduleAtFixedRate(new TimerTask() {
+    @Override
+    public void run() {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"));
+
+                int seconds = calendar.get(Calendar.SECOND);
+                int remainingSeconds = 60 - seconds;
+
+                // Get current hour and minute
+                int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
+                int currentMinute = calendar.get(Calendar.MINUTE);
+
+                // Define start time at 5:29 AM
+                int startHour = 5;
+                int startMinute = 29;
+
+                // Calculate total minutes elapsed since 5:29 AM
+                int elapsedMinutes = (currentHour * 60 + currentMinute) - (startHour * 60 + startMinute);
+
+                // If the current time is before 5:29 AM, set elapsedMinutes to 0
+                if (elapsedMinutes < 0) {
+                    elapsedMinutes = 0;
+                }
+
+                // Update textview1 in the format yyyyMMdd100001xxxx
+                String formattedDate = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
+                String periodNumber = "100001".concat(String.format("%04d", elapsedMinutes));
+                textview1.setText(formattedDate.concat(periodNumber));
+
+                // Update timer in format mm:ss for 1-minute interval
+                textview2.setText(String.format("%02d:%02d", 0, remainingSeconds));
+            }
+        });
+    }
+}, 0, 1000);  // Update every second
